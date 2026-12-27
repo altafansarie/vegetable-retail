@@ -1,0 +1,24 @@
+Ansari Vegetable's — Content Folder Guide
+==========================================
+
+This folder stores all editorial content and product photography for the Ansari Vegetable's retail storefront.
+
+Structure:
+- content/brand-info.json   Store metadata, promo code, delivery thresholds, and certifications.
+- content/images/           All vegetable product, category box, hero, and sales box photographs.
+
+Included Photos (12):
+- hero-produce.jpg
+- sale-crate.jpg
+- tomatoes.jpg
+- carrots.jpg
+- kale.jpg
+- broccoli.jpg
+- avocado.jpg
+- bell-peppers.jpg
+- mushrooms.jpg
+- herbs-garlic.jpg
+- potatoes-onions.jpg
+- cucumbers.jpg
+
+To add new pictures, drop them into content/images/ and reference them in js/data.js as ./content/images/<filename>.

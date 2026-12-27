@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#254E35" />
+  <title>Ansari Vegetable's — Fresh Vegetable Retail India (₹)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            alabaster: "#FAF9F6",
+            forest: "#1A241E",
+            botanical: "#254E35",
+            sage: "#5C6B61",
+            terracotta: "#BA4E2A"
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            serif: ["Fraunces", "Georgia", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="min-h-screen antialiased pb-20 md:pb-0 selection:bg-[#254E35] selection:text-white">
+
+  <!-- Announcement Bar -->
+  <div class="border-b border-subtle surface-muted">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-[10px] sm:text-[11px] tracking-wide text-muted gap-2">
+      <div class="flex items-center gap-2 truncate">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#254E35] dark:bg-[#4E8A63] shrink-0"></span>
+        <span class="truncate">Ansari Vegetable's India · Free delivery over <strong class="text-ink font-medium">₹499</strong></span>
+      </div>
+      <div class="hidden sm:flex items-center gap-4 shrink-0">
+        <span>Code <strong class="text-ink font-medium tracking-wider">FRESH15</strong> · 15% off</span>
+        <span class="opacity-30">|</span>
+        <button id="announcementOwnerBtn" type="button" class="hover:text-ink transition-colors underline underline-offset-4">Owner Portal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Active Management Banner (shown only when Owner is logged in) -->
+  <div id="ownerActiveBar" class="hidden owner-badge">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+        <span class="font-medium">Owner Mode Active</span>
+        <span class="opacity-75 hidden sm:inline">· Click “Edit” on any sales box to change photo or ₹ price</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="ownerBarDashboardBtn" type="button" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 transition-colors font-medium">Dashboard</button>
+        <button id="ownerBarLogoutBtn" type="button" class="px-3 py-1 rounded-full bg-white/10 hover:bg-red-500/80 transition-colors">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimalist Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-subtle bg-[#FAF9F6]/92 dark:bg-[#111613]/92 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2 group shrink-0 min-w-0" aria-label="Ansari Vegetable's Home">
+        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-subtle surface-card flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21C12 16 15.5 11.5 20 8.5C19.5 14 16.5 18.5 12 21Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" class="text-[#254E35] dark:text-[#60A076]" />
+            <path d="M12 21C12 15 9 9.5 4 5.5C4.5 12 7.5 17.5 12 21Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" class="text-[#254E35] dark:text-[#60A076]" />
+            <path d="M12 21V11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-[#254E35] dark:text-[#60A076]" />
+            <circle cx="12" cy="6.5" r="1.5" fill="#BA4E2A" />
+          </svg>
+        </span>
+        <div class="leading-none min-w-0">
+          <span class="font-serif-editorial text-[15px] sm:text-[19px] font-medium tracking-tight text-ink whitespace-nowrap block truncate">Ansari Vegetable's<span class="text-[#BA4E2A]">.</span></span>
+          <span class="hidden sm:block text-[9px] uppercase tracking-[0.22em] text-muted mt-0.5">Fresh Retail · India</span>
+        </div>
+      </a>
+
+      <!-- Primary Nav (Desktop) -->
+      <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-[13px] font-medium text-muted">
+        <a href="#featured-sale" class="hover:text-ink transition-colors flex items-center gap-1.5 whitespace-nowrap">
+          <span>Sale Box</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#BA4E2A]"></span>
+        </a>
+        <a href="#categories" class="hover:text-ink transition-colors whitespace-nowrap">Categories</a>
+        <a href="#market" class="hover:text-ink transition-colors whitespace-nowrap">Shop</a>
+        <a href="#sell-studio" class="hover:text-ink transition-colors whitespace-nowrap">Sell</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Account / Login Button (Customer & Owner) -->
+        <button
+          id="accountOpenBtn"
+          type="button"
+          class="h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full border border-subtle surface-card inline-flex items-center gap-1.5 text-xs font-medium text-ink hover:border-[#254E35] transition-colors max-w-[140px]"
+          aria-label="Account login"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="shrink-0"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span id="accountBtnLabel" class="truncate hidden sm:inline">Login</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button
+          id="themeToggle"
+          type="button"
+          class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-subtle surface-card flex items-center justify-center text-muted hover:text-ink transition-colors"
+          aria-label="Toggle color theme"
+          title="Switch theme"
+        >
+          <svg class="hidden dark:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="block dark:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <!-- Wishlist Button (hidden on very small phones, accessible via drawer/menu) -->
+        <button
+          id="wishlistOpenBtn"
+          type="button"
+          class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-subtle surface-card hidden sm:flex items-center justify-center text-muted hover:text-ink transition-colors"
+          aria-label="Open saved items"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span id="wishlistBadge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full badge-sale text-[10px] font-semibold flex items-center justify-center tabular-nums">0</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button
+          id="cartOpenBtn"
+          type="button"
+          class="relative h-8 sm:h-9 px-2.5 sm:px-3 rounded-full border border-subtle surface-card flex items-center gap-1.5 text-ink hover:border-[#254E35] transition-colors"
+          aria-label="Open shopping basket"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="cartCount" class="text-xs font-semibold tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Minimalist Editorial Hero -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-10 md:pt-14 md:pb-20">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-subtle surface-card text-[11px] font-medium tracking-wide text-muted">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#254E35] dark:bg-[#60A076]"></span>
+            Ansari Vegetable's · Farm Direct India (₹)
+          </div>
+
+          <h1 class="font-serif-editorial text-3xl sm:text-5xl lg:text-[54px] font-light tracking-[-0.025em] leading-[1.08] text-ink">
+            Honest vegetables,<br />
+            <span class="italic font-normal text-[#254E35] dark:text-[#60A076]">simply</span> brought home.
+          </h1>
+
+          <p class="text-sm sm:text-[15px] leading-relaxed text-muted max-w-lg">
+            Buy fresh dawn-picked Indian farm produce in ₹ Rupees, or sign in as a grower/owner to edit prices, update box photos, and manage daily orders right from your phone or desktop.
+          </p>
+
+          <!-- Primary Buy & Sale CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+            <a href="#market" class="btn-buy px-5 sm:px-6 py-3 rounded-full text-sm font-medium inline-flex items-center gap-2 min-h-[44px]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              Buy Fresh Produce
+            </a>
+            <a href="#sell-studio" class="btn-sale px-5 sm:px-6 py-3 rounded-full text-sm font-medium inline-flex items-center gap-2 min-h-[44px]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              List for Sale
+            </a>
+          </div>
+
+          <!-- Clean minimalist stats boxes with thumbnails -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-5 border-t border-subtle max-w-md">
+            <div class="surface-card border border-subtle rounded-2xl p-2 flex items-center gap-2">
+              <img src="./content/images/tomatoes.jpg" alt="Partner farms" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg object-cover shrink-0 border border-subtle" />
+              <div class="min-w-0">
+                <p class="font-serif-editorial text-base sm:text-lg font-medium text-ink tabular-nums leading-none">18+</p>
+                <p class="text-[10px] text-muted mt-0.5 truncate">Farms</p>
+              </div>
+            </div>
+            <div class="surface-card border border-subtle rounded-2xl p-2 flex items-center gap-2">
+              <img src="./content/images/kale.jpg" alt="Fresh delivery" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg object-cover shrink-0 border border-subtle" />
+              <div class="min-w-0">
+                <p class="font-serif-editorial text-base sm:text-lg font-medium text-ink tabular-nums leading-none">6 hrs</p>
+                <p class="text-[10px] text-muted mt-0.5 truncate">To door</p>
+              </div>
+            </div>
+            <div class="surface-card border border-subtle rounded-2xl p-2 flex items-center gap-2">
+              <img src="./content/images/sale-crate.jpg" alt="Sale savings" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg object-cover shrink-0 border border-subtle" />
+              <div class="min-w-0">
+                <p class="font-serif-editorial text-base sm:text-lg font-medium text-ink tabular-nums leading-none">31%</p>
+                <p class="text-[10px] text-muted mt-0.5 truncate">Sale off</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Card -->
+        <div class="lg:col-span-6">
+          <div class="surface-card border border-subtle rounded-3xl p-2.5 sm:p-4 shadow-[0_24px_60px_-30px_rgba(26,36,30,0.16)]">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] surface-muted">
+              <img
+                id="heroMainPhoto"
+                src="./content/images/hero-produce.jpg"
+                alt="Fresh heirloom vegetables in a minimalist wooden bowl"
+                class="w-full h-full object-cover transition-opacity duration-300"
+              />
+              <span class="absolute top-3 left-3 px-2.5 sm:px-3 py-1 rounded-full badge-sale text-[10px] sm:text-[11px] font-medium tracking-wide">
+                Harvest Sale · Up to 31% Off
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 sm:px-3 py-1 rounded-full bg-white/90 dark:bg-[#181F1B]/90 backdrop-blur text-[10px] sm:text-[11px] font-medium text-ink border border-subtle">
+                UPI · COD Available
+              </span>
+            </div>
+
+            <!-- Hero Photos Strip -->
+            <div class="mt-3 flex items-center justify-between gap-2 px-1">
+              <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar" id="heroPhotoThumbs">
+                <button type="button" data-hero-src="./content/images/hero-produce.jpg" data-hero-caption="Morning Harvest Bowl" class="hero-thumb w-11 h-9 sm:w-12 sm:h-10 rounded-lg overflow-hidden border-2 border-[#254E35] shrink-0 transition-all">
+                  <img src="./content/images/hero-produce.jpg" alt="Morning bowl" class="w-full h-full object-cover" />
+                </button>
+                <button type="button" data-hero-src="./content/images/sale-crate.jpg" data-hero-caption="Weekly Cedar Sale Box" class="hero-thumb w-11 h-9 sm:w-12 sm:h-10 rounded-lg overflow-hidden border border-subtle opacity-70 hover:opacity-100 shrink-0 transition-all">
+                  <img src="./content/images/sale-crate.jpg" alt="Cedar harvest crate" class="w-full h-full object-cover" />
+                </button>
+                <button type="button" data-hero-src="./content/images/kale.jpg" data-hero-caption="Tuscan Kale & Spinach" class="hero-thumb w-11 h-9 sm:w-12 sm:h-10 rounded-lg overflow-hidden border border-subtle opacity-70 hover:opacity-100 shrink-0 transition-all">
+                  <img src="./content/images/kale.jpg" alt="Kale bundle" class="w-full h-full object-cover" />
+                </button>
+                <button type="button" data-hero-src="./content/images/mushrooms.jpg" data-hero-caption="Wild Oyster & Cremini" class="hero-thumb w-11 h-9 sm:w-12 sm:h-10 rounded-lg overflow-hidden border border-subtle opacity-70 hover:opacity-100 shrink-0 transition-all">
+                  <img src="./content/images/mushrooms.jpg" alt="Mushrooms bowl" class="w-full h-full object-cover" />
+                </button>
+              </div>
+              <div class="text-right shrink-0">
+                <p id="heroCaption" class="text-[11px] sm:text-xs font-medium text-ink">Morning Harvest Bowl</p>
+                <p class="text-[10px] text-muted">4 box photos</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimalist Brand / Partner Certification Logos Bar -->
+    <section id="partners" class="border-y border-subtle surface-card">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
+        <p class="text-center text-[10px] uppercase tracking-[0.26em] text-muted mb-4 sm:mb-5">Certified Quality &amp; Minimalist Farm Partners</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6 items-center justify-items-center text-muted">
+          <div class="flex items-center gap-2 opacity-80 hover:opacity-100 hover:text-ink transition-all">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 14c0-3.5 3-6 7-6-0.5 4-3 7-7 6Z"/><path d="M8 14l4-4"/></svg>
+            <span class="text-[11px] font-medium tracking-wider uppercase">Eco Cert</span>
+          </div>
+          <div class="flex items-center gap-2 opacity-80 hover:opacity-100 hover:text-ink transition-all">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 18h18"/><path d="M5 18V9l7-5 7 5v9"/><path d="M10 18v-5h4v5"/></svg>
+            <span class="text-[11px] font-medium tracking-wider uppercase">Farm Direct</span>
+          </div>
+          <div class="flex items-center gap-2 opacity-80 hover:opacity-100 hover:text-ink transition-all">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2v20"/><path d="M2 12h20"/><path d="m4.9 4.9 14.2 14.2"/><path d="m19.1 4.9-14.2 14.2"/></svg>
+            <span class="text-[11px] font-medium tracking-wider uppercase">Cold Chain</span>
+          </div>
+          <div class="flex items-center gap-2 opacity-80 hover:opacity-100 hover:text-ink transition-all">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.78 1.78 0 0 0 0-1.78L16.5 9"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/></svg>
+            <span class="text-[11px] font-medium tracking-wider uppercase">Zero Plastic</span>
+          </div>
+          <div class="flex items-center gap-2 opacity-80 hover:opacity-100 hover:text-ink transition-all">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18"/><path d="m4 8 8-3 8 3"/><path d="M4 8c0 3 1.5 5 3.5 5S11 11 11 8"/><path d="M13 8c0 3 1.5 5 3.5 5S20 11 20 8"/></svg>
+            <span class="text-[11px] font-medium tracking-wider uppercase">Fair Trade</span>
+          </div>
+          <div class="flex items-center gap-2 opacity-80 hover:opacity-100 hover:text-ink transition-all">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="10" r="3"/><circle cx="16" cy="11" r="2.5"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M14.5 19c.4-2.1 1.9-3.6 3.7-3.6 1.2 0 2.2.7 2.8 1.8"/></svg>
+            <span class="text-[11px] font-medium tracking-wider uppercase">Local Co-op</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Sales Box Spotlight -->
+    <section id="featured-sale" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8">
+      <div class="surface-card border border-subtle rounded-3xl overflow-hidden grid lg:grid-cols-12">
+        <!-- Photos Section -->
+        <div class="lg:col-span-7 p-3.5 sm:p-6 flex flex-col gap-3 surface-muted">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full badge-sale text-[10px] font-semibold uppercase tracking-wider">Flash Sale Box</span>
+              <span id="featuredSaveLabel" class="text-xs text-muted font-medium">Save 31% Today</span>
+            </div>
+            <span id="featuredPhotoCounter" class="text-[11px] font-medium text-muted tabular-nums">1 / 4 Photos</span>
+          </div>
+
+          <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-white/50 dark:bg-black/20">
+            <img
+              id="featuredMainImg"
+              src="./content/images/sale-crate.jpg"
+              alt="Weekly Harvest Cedar Sale Box"
+              class="w-full h-full object-cover transition-opacity duration-300"
+            />
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 sm:gap-2.5" id="featuredThumbs"></div>
+        </div>
+
+        <!-- Details & Buy/Sale Actions -->
+        <div class="lg:col-span-5 p-5 sm:p-8 lg:p-10 flex flex-col justify-between gap-5 sm:gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 text-xs text-muted">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Ansari Vegetable's Co-op · Morning Lot</span>
+            </div>
+
+            <h2 id="featuredTitle" class="font-serif-editorial text-2xl sm:text-4xl font-light tracking-tight text-ink leading-tight">
+              Weekly Harvest<br />Sale Box (5kg)
+            </h2>
+
+            <p id="featuredDesc" class="text-sm leading-relaxed text-muted">
+              Ten seasonal essentials hand-packed in a reusable cedar crate—vine tomatoes, rainbow carrots, radishes, cucumbers, greens, and herbs.
+            </p>
+
+            <!-- Countdown Timer -->
+            <div class="pt-1">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-muted mb-2">Sale Ends In</p>
+              <div class="flex items-center gap-2 tabular-nums">
+                <div class="surface-muted border border-subtle rounded-xl px-3 py-2 text-center min-w-[52px]">
+                  <span id="timerHrs" class="block font-serif-editorial text-xl font-medium text-ink leading-none">05</span>
+                  <span class="text-[9px] uppercase tracking-wider text-muted">Hrs</span>
+                </div>
+                <span class="text-muted">:</span>
+                <div class="surface-muted border border-subtle rounded-xl px-3 py-2 text-center min-w-[52px]">
+                  <span id="timerMin" class="block font-serif-editorial text-xl font-medium text-ink leading-none">42</span>
+                  <span class="text-[9px] uppercase tracking-wider text-muted">Min</span>
+                </div>
+                <span class="text-muted">:</span>
+                <div class="surface-muted border border-subtle rounded-xl px-3 py-2 text-center min-w-[52px]">
+                  <span id="timerSec" class="block font-serif-editorial text-xl font-medium text-ink leading-none">18</span>
+                  <span class="text-[9px] uppercase tracking-wider text-muted">Sec</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4 pt-5 border-t border-subtle">
+            <div class="flex items-baseline gap-3 flex-wrap">
+              <span id="featuredPrice" class="font-serif-editorial text-3xl font-medium text-ink tabular-nums">₹449</span>
+              <span id="featuredOriginalPrice" class="text-base text-muted line-through tabular-nums">₹649</span>
+              <span id="featuredSavingsPill" class="px-2 py-0.5 rounded-full badge-sale-soft text-[11px] font-semibold">Save ₹200</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+              <button
+                type="button"
+                id="featuredBuyBtn"
+                class="btn-buy py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 min-h-[44px]"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Buy Box
+              </button>
+              <button
+                type="button"
+                id="featuredSaleBtn"
+                class="btn-sale py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 min-h-[44px]"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                Sale Offer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse by Category — Photo Boxes -->
+    <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+      <div class="flex items-end justify-between gap-4 mb-5">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.26em] text-muted mb-1.5">From Content Gallery</p>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-light tracking-tight text-ink">
+            Browse by Category
+          </h2>
+        </div>
+        <span class="text-xs text-muted hidden sm:inline">Tap any box to filter</span>
+      </div>
+      <div id="categoryPhotoBoxes" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5"></div>
+    </section>
+
+    <!-- Vegetable Market / Catalog Grid -->
+    <section id="market" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.26em] text-muted mb-1.5">Fresh Retail Catalog (₹ INR)</p>
+          <h2 class="font-serif-editorial text-2xl sm:text-4xl font-light tracking-tight text-ink">
+            Shop Today's Harvest
+          </h2>
+        </div>
+
+        <!-- Search + Sort -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+          <div class="relative flex-1 sm:flex-none">
+            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search vegetables or farms..."
+              class="w-full sm:w-64 h-10 pl-9 pr-4 rounded-full border border-subtle surface-card text-sm text-ink placeholder:text-muted/80"
+            />
+          </div>
+          <select
+            id="sortSelect"
+            aria-label="Sort produce"
+            class="h-10 px-4 rounded-full border border-subtle surface-card text-sm text-ink cursor-pointer"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High (₹)</option>
+            <option value="price-desc">Price: High to Low (₹)</option>
+            <option value="discount">Biggest Sale</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6"></div>
+
+      <!-- Result count bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted mb-5">
+        <p id="resultSummary">Showing 12 fresh items</p>
+        <div class="flex items-center gap-3">
+          <button id="quickOwnerEditBtn" type="button" class="inline-flex items-center gap-1.5 text-ink font-medium hover:text-[#254E35] dark:hover:text-[#60A076] transition-colors">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Owner Edit
+          </button>
+          <a href="#sell-studio" class="inline-flex items-center gap-1.5 text-ink font-medium hover:text-[#BA4E2A] transition-colors">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Add Box
+          </a>
+        </div>
+      </div>
+
+      <!-- Product Sales Boxes Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 border border-dashed border-subtle rounded-3xl surface-card px-4">
+        <p class="font-serif-editorial text-2xl text-ink mb-2">No vegetables matched your search.</p>
+        <p class="text-sm text-muted mb-5">Try clearing filters or search for another farm item.</p>
+        <button id="resetFiltersBtn" type="button" class="btn-buy px-5 py-2.5 rounded-full text-sm font-medium">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Sell Your Produce / Sales Box Creator -->
+    <section id="sell-studio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <div class="surface-card border border-subtle rounded-3xl p-4 sm:p-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 sm:pb-8 border-b border-subtle mb-6 sm:mb-8">
+          <div class="max-w-xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-sale-soft text-[11px] font-semibold uppercase tracking-wider mb-3">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              Direct Sale Box Studio
+            </div>
+            <h2 class="font-serif-editorial text-2xl sm:text-4xl font-light tracking-tight text-ink">
+              Put your harvest up for sale.
+            </h2>
+            <p class="text-sm text-muted mt-2">
+              Upload vegetable photos or pick from <code class="text-xs px-1.5 py-0.5 rounded surface-muted border border-subtle">content/images/</code>, set price in ₹ Rupees, and publish live to Ansari Vegetable's.
+            </p>
+          </div>
+          <p class="text-xs text-muted">Saved locally · Instant mobile preview</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <form id="sellForm" class="lg:col-span-7 space-y-5 sm:space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-semibold uppercase tracking-[0.14em] text-ink flex items-center gap-2">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  Sales Box Photos Section
+                </label>
+                <span id="uploadCountLabel" class="text-[11px] text-muted tabular-nums">1 / 6 photos</span>
+              </div>
+
+              <div id="photoDropzone" class="dropzone rounded-2xl p-5 sm:p-6 text-center cursor-pointer">
+                <input id="photoFileInput" type="file" accept="image/*" multiple class="hidden" />
+                <div class="w-10 h-10 rounded-full surface-card border border-subtle mx-auto flex items-center justify-center text-[#254E35] dark:text-[#60A076] mb-2.5">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <p class="text-sm font-medium text-ink">Tap to upload photos or drag here</p>
+                <p class="text-xs text-muted mt-1">JPG, PNG, or WebP · Up to 6 photos</p>
+              </div>
+
+              <div class="flex gap-2">
+                <input
+                  id="photoUrlInput"
+                  type="url"
+                  placeholder="Or paste an image URL..."
+                  class="flex-1 h-10 px-3.5 rounded-full border border-subtle surface-card text-xs text-ink placeholder:text-muted/80 min-w-0"
+                />
+                <button
+                  id="addPhotoUrlBtn"
+                  type="button"
+                  class="px-4 h-10 rounded-full border border-subtle surface-muted text-xs font-medium text-ink hover:border-[#254E35] transition-colors shrink-0"
+                >
+                  Add
+                </button>
+              </div>
+
+              <div id="uploadedPhotosList" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+
+              <div class="pt-1 space-y-2">
+                <p class="text-[11px] font-medium text-muted">Quick pick from <code class="text-[10px]">content/images/</code>:</p>
+                <div id="contentPhotoPicker" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3.5 sm:gap-4">
+              <div class="sm:col-span-2">
+                <label for="sellName" class="block text-xs font-medium text-muted mb-1.5">Produce Title *</label>
+                <input id="sellName" required type="text" placeholder="e.g., Fresh Bhindi (Lady Finger)" class="w-full h-11 px-3.5 rounded-xl border border-subtle surface-card text-sm text-ink" />
+              </div>
+
+              <div>
+                <label for="sellCategory" class="block text-xs font-medium text-muted mb-1.5">Category</label>
+                <select id="sellCategory" class="w-full h-11 px-3.5 rounded-xl border border-subtle surface-card text-sm text-ink">
+                  <option value="leafy">Leafy Greens</option>
+                  <option value="roots">Roots &amp; Tubers</option>
+                  <option value="nightshades">Vine &amp; Fruit Veg</option>
+                  <option value="herbs">Herbs &amp; Aromatics</option>
+                  <option value="mushrooms">Mushrooms</option>
+                  <option value="crates">Harvest Crates</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="sellFarm" class="block text-xs font-medium text-muted mb-1.5">Farm / Seller Name</label>
+                <input id="sellFarm" type="text" placeholder="e.g., Ansari Partner Farm" class="w-full h-11 px-3.5 rounded-xl border border-subtle surface-card text-sm text-ink" />
+              </div>
+
+              <div>
+                <label for="sellPrice" class="block text-xs font-medium text-muted mb-1.5">Sale Price (₹) *</label>
+                <input id="sellPrice" required type="number" step="1" min="1" placeholder="60" class="w-full h-11 px-3.5 rounded-xl border border-subtle surface-card text-sm text-ink tabular-nums" />
+              </div>
+
+              <div>
+                <label for="sellOriginalPrice" class="block text-xs font-medium text-muted mb-1.5">Original MRP (₹) <span class="opacity-60">(optional)</span></label>
+                <input id="sellOriginalPrice" type="number" step="1" min="1" placeholder="85 (shows SALE tag)" class="w-full h-11 px-3.5 rounded-xl border border-subtle surface-card text-sm text-ink tabular-nums" />
+              </div>
+
+              <div>
+                <label for="sellUnit" class="block text-xs font-medium text-muted mb-1.5">Weight / Pack Unit</label>
+                <input id="sellUnit" type="text" value="500g" placeholder="500g, 1kg, Crate" class="w-full h-11 px-3.5 rounded-xl border border-subtle surface-card text-sm text-ink" />
+              </div>
+
+              <div>
+                <label for="sellOrigin" class="block text-xs font-medium text-muted mb-1.5">Origin Region</label>
+                <input id="sellOrigin" type="text" placeholder="e.g., Nashik / Pune" class="w-full h-11 px-3.5 rounded-xl border border-subtle surface-card text-sm text-ink" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="sellDesc" class="block text-xs font-medium text-muted mb-1.5">Short Harvest Note</label>
+                <textarea id="sellDesc" rows="2" placeholder="Describe freshness, taste, or harvest timing..." class="w-full p-3.5 rounded-xl border border-subtle surface-card text-sm text-ink resize-none"></textarea>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button type="submit" class="btn-buy px-6 py-3 rounded-full text-sm font-medium inline-flex items-center gap-2 min-h-[44px]">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                Publish Sale Box
+              </button>
+              <button id="clearSellFormBtn" type="button" class="btn-sale px-5 py-3 rounded-full text-sm font-medium min-h-[44px]">
+                Clear Form
+              </button>
+            </div>
+          </form>
+
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <p class="text-[10px] uppercase tracking-[0.24em] text-muted mb-3">Live Sales Box Preview</p>
+            <div id="livePreviewCard" class="surface-card border border-subtle rounded-2xl overflow-hidden shadow-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-subtle surface-card mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+      <div class="grid md:grid-cols-12 gap-8 sm:gap-10 pb-8 sm:pb-10 border-b border-subtle">
+        <div class="md:col-span-4 space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full border border-subtle surface-muted flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21C12 16 15.5 11.5 20 8.5C19.5 14 16.5 18.5 12 21Z" stroke="currentColor" stroke-width="1.5" class="text-[#254E35] dark:text-[#60A076]" />
+                <path d="M12 21C12 15 9 9.5 4 5.5C4.5 12 7.5 17.5 12 21Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.5" class="text-[#254E35] dark:text-[#60A076]" />
+                <circle cx="12" cy="6.5" r="1.5" fill="#BA4E2A" />
+              </svg>
+            </span>
+            <span class="font-serif-editorial text-xl font-medium text-ink">Ansari Vegetable's<span class="text-[#BA4E2A]">.</span></span>
+          </div>
+          <p class="text-sm text-muted leading-relaxed max-w-xs">
+            Fresh seasonal vegetables delivered across India. Direct farm ₹ pricing, real box photos, and UPI / COD checkout.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 space-y-2 text-sm">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-muted font-medium mb-2.5">Market</p>
+          <a href="#market" class="block text-muted hover:text-ink transition-colors">Buy Vegetables</a>
+          <a href="#featured-sale" class="block text-muted hover:text-ink transition-colors">Weekly Sale Box</a>
+          <a href="#categories" class="block text-muted hover:text-ink transition-colors">Categories</a>
+          <a href="#sell-studio" class="block text-muted hover:text-ink transition-colors">Sell Produce</a>
+        </div>
+
+        <div class="md:col-span-2 space-y-2 text-sm">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-muted font-medium mb-2.5">Accounts</p>
+          <button type="button" id="footerCustomerLoginBtn" class="block text-left text-muted hover:text-ink transition-colors">Customer Login</button>
+          <button type="button" id="footerOwnerLoginBtn" class="block text-left text-muted hover:text-ink transition-colors">Owner Admin Portal</button>
+          <button type="button" id="footerForgotBtn" class="block text-left text-muted hover:text-ink transition-colors">Reset via Gmail</button>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-muted font-medium">Harvest Notes</p>
+          <p class="text-sm text-muted">Early access to morning sale crates and daily ₹ rates.</p>
+          <form id="newsletterForm" class="flex gap-2">
+            <input type="email" required placeholder="you@gmail.com" class="flex-1 h-10 px-4 rounded-full border border-subtle surface-muted text-sm text-ink placeholder:text-muted/80 min-w-0" />
+            <button type="submit" class="btn-buy px-5 h-10 rounded-full text-xs font-medium shrink-0">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted text-center sm:text-left">
+        <p>&copy; 2026 Ansari Vegetable's · India (₹ INR)</p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <span>UPI · GPay · PhonePe · COD</span>
+          <span class="hidden sm:inline">·</span>
+          <span>ansari.owner@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar (thumb-friendly) -->
+  <nav class="mobile-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-subtle bg-[#FAF9F6]/95 dark:bg-[#111613]/95 backdrop-blur-md">
+    <div class="grid grid-cols-5 h-14">
+      <a href="#market" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-muted hover:text-ink">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Shop
+      </a>
+      <a href="#featured-sale" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-muted hover:text-[#BA4E2A]">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        Sale
+      </a>
+      <a href="#sell-studio" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-muted hover:text-ink">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+        Sell
+      </a>
+      <button id="mobileAccountBtn" type="button" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-muted hover:text-ink">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span id="mobileAccountLabel">Login</span>
+      </button>
+      <button id="mobileCartBtn" type="button" class="relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-muted hover:text-ink">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Basket
+        <span id="mobileCartBadge" class="hidden absolute top-1.5 right-3.5 min-w-[16px] h-[16px] px-1 rounded-full badge-sale text-[9px] font-semibold flex items-center justify-center tabular-nums">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Slide-Over Shopping Basket Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 pointer-events-none" aria-hidden="true">
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/35 backdrop-blur-[2px] opacity-0 transition-opacity duration-300"></div>
+    <aside class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md surface-card border-l border-subtle flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-subtle flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-editorial text-xl text-ink">Your Basket</h3>
+          <p id="cartDrawerSub" class="text-xs text-muted mt-0.5">0 items selected</p>
+        </div>
+        <button id="cartCloseBtn" type="button" class="w-9 h-9 rounded-full border border-subtle flex items-center justify-center text-muted hover:text-ink" aria-label="Close basket">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="px-5 py-3 surface-muted border-b border-subtle">
+        <div class="flex items-center justify-between text-[11px] text-muted mb-1.5">
+          <span id="shippingMsg">Add ₹499 more for free delivery</span>
+          <span id="shippingPct" class="tabular-nums font-medium text-ink">0%</span>
+        </div>
+        <div class="h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+          <div id="shippingBar" class="h-full rounded-full bg-[#254E35] dark:bg-[#60A076] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-y-auto px-5 py-4 space-y-3.5"></div>
+
+      <div class="px-5 py-4 border-t border-subtle space-y-3.5">
+        <form id="promoForm" class="flex gap-2">
+          <input id="promoInput" type="text" placeholder="Promo code (try FRESH15)" class="flex-1 h-9 px-3.5 rounded-full border border-subtle surface-muted text-xs text-ink uppercase placeholder:normal-case min-w-0" />
+          <button type="submit" class="px-4 h-9 rounded-full border border-subtle text-xs font-medium text-ink hover:border-[#254E35] shrink-0">Apply</button>
+        </form>
+
+        <div class="space-y-1 text-sm">
+          <div class="flex justify-between text-muted">
+            <span>Subtotal</span>
+            <span id="cartSubtotal" class="tabular-nums text-ink">₹0</span>
+          </div>
+          <div id="discountRow" class="hidden flex justify-between text-[#BA4E2A]">
+            <span>Promo (FRESH15)</span>
+            <span id="cartDiscount" class="tabular-nums">-₹0</span>
+          </div>
+          <div class="flex justify-between text-muted">
+            <span>Cold-Chain Delivery</span>
+            <span id="cartShipping" class="tabular-nums text-ink">₹40</span>
+          </div>
+          <div class="flex justify-between text-base font-medium text-ink pt-2 border-t border-subtle">
+            <span>Total</span>
+            <span id="cartTotal" class="font-serif-editorial text-xl tabular-nums">₹0</span>
+          </div>
+        </div>
+
+        <button id="checkoutOpenBtn" type="button" class="w-full btn-buy py-3 rounded-full text-sm font-medium min-h-[44px]">
+          Proceed to Buy
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Slide-Over Wishlist Drawer -->
+  <div id="wishlistDrawer" class="fixed inset-0 z-50 pointer-events-none" aria-hidden="true">
+    <div id="wishlistBackdrop" class="absolute inset-0 bg-black/35 backdrop-blur-[2px] opacity-0 transition-opacity duration-300"></div>
+    <aside class="drawer-panel absolute top-0 right-0 h-full w-full max-w-sm surface-card border-l border-subtle flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-subtle flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-editorial text-xl text-ink">Saved Produce</h3>
+          <p class="text-xs text-muted mt-0.5">Your favorite harvest boxes</p>
+        </div>
+        <button id="wishlistCloseBtn" type="button" class="w-9 h-9 rounded-full border border-subtle flex items-center justify-center text-muted hover:text-ink" aria-label="Close saved items">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="wishlistItems" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+    </aside>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 backdrop-blur-[2px]">
+    <div class="modal-content w-full max-w-4xl max-h-[92vh] overflow-y-auto surface-card border border-subtle rounded-3xl shadow-2xl relative">
+      <button id="productModalClose" type="button" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full surface-card border border-subtle flex items-center justify-center text-muted hover:text-ink" aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Sale Offer / Wholesale Bulk Modal -->
+  <div id="saleModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 backdrop-blur-[2px]">
+    <div class="modal-content w-full max-w-lg max-h-[92vh] overflow-y-auto surface-card border border-subtle rounded-3xl shadow-2xl relative">
+      <button id="saleModalClose" type="button" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full surface-card border border-subtle flex items-center justify-center text-muted hover:text-ink" aria-label="Close sale offer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="saleModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 backdrop-blur-[2px]">
+    <div class="modal-content w-full max-w-lg max-h-[92vh] overflow-y-auto surface-card border border-subtle rounded-3xl shadow-2xl relative">
+      <button id="checkoutModalClose" type="button" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full surface-card border border-subtle flex items-center justify-center text-muted hover:text-ink" aria-label="Close checkout">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="checkoutModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Customer & Owner Login / Register / Forgot Password via Gmail) -->
+  <div id="authModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-[3px]">
+    <div class="modal-content w-full max-w-md max-h-[92vh] overflow-y-auto surface-card border border-subtle rounded-3xl shadow-2xl relative">
+      <button id="authModalClose" type="button" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full surface-card border border-subtle flex items-center justify-center text-muted hover:text-ink" aria-label="Close login">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Owner Backend Management Dashboard Modal -->
+  <div id="ownerDashboardModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/55 backdrop-blur-[3px]">
+    <div class="modal-content w-full max-w-5xl max-h-[94vh] overflow-hidden surface-card border border-subtle rounded-3xl shadow-2xl flex flex-col relative">
+      <div class="px-4 sm:px-6 py-4 border-b border-subtle flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full owner-badge text-[10px] font-semibold uppercase tracking-wider">Owner Admin</span>
+            <span class="text-xs text-muted truncate hidden sm:inline">Ansari Vegetable's Backend</span>
+          </div>
+          <h3 class="font-serif-editorial text-xl sm:text-2xl text-ink mt-0.5 truncate">Store Management</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="ownerDashLogoutBtn" type="button" class="px-3.5 py-1.5 rounded-full border border-subtle text-xs font-medium text-muted hover:text-red-500 hover:border-red-300 transition-colors">Logout</button>
+          <button id="ownerDashCloseBtn" type="button" class="w-9 h-9 rounded-full border border-subtle flex items-center justify-center text-muted hover:text-ink" aria-label="Close dashboard">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="ownerDashboardTabs" class="px-4 sm:px-6 py-2.5 border-b border-subtle flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0 surface-muted"></div>
+
+      <div id="ownerDashboardBody" class="flex-1 overflow-y-auto p-4 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- Owner Quick Product Edit Modal (Change Picture & Edit ₹ Price) -->
+  <div id="productEditModal" class="modal-overlay fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-4 bg-black/55 backdrop-blur-[3px]">
+    <div class="modal-content w-full max-w-2xl max-h-[92vh] overflow-y-auto surface-card border border-subtle rounded-3xl shadow-2xl relative">
+      <button id="productEditClose" type="button" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full surface-card border border-subtle flex items-center justify-center text-muted hover:text-ink" aria-label="Close editor">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="productEditBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="fixed bottom-20 md:bottom-5 right-3 sm:right-5 left-3 sm:left-auto z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/auth-admin.js"></script>
+</body>
+</html>

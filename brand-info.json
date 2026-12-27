@@ -1,0 +1,23 @@
+{
+  "brandName": "Ansari Vegetable's",
+  "tagline": "Honest vegetables, simply brought home.",
+  "subtitle": "Fresh Retail · India",
+  "country": "India",
+  "currency": "INR",
+  "currencySymbol": "₹",
+  "email": "hello@ansarivegetables.market",
+  "ownerGmail": "ansari.owner@gmail.com",
+  "promoCode": "FRESH15",
+  "promoDiscountPercent": 15,
+  "freeDeliveryThreshold": 499,
+  "deliveryFee": 40,
+  "imageFolder": "./content/images/",
+  "certifications": [
+    "Eco Cert",
+    "Farm Direct",
+    "Cold Chain",
+    "Zero Plastic",
+    "Fair Trade",
+    "Local Co-op"
+  ]
+}
