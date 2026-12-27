@@ -1,29 +1,29 @@
 // Ansari Vegetable's — Product Catalog (INR ₹), Categories, Content Library & Partner Data
 
 const CONTENT_LIBRARY_PHOTOS = [
-  { src: "./content/images/hero-produce.jpg", caption: "Morning Harvest Bowl" },
-  { src: "./content/images/sale-crate.jpg", caption: "Cedar Harvest Crate" },
-  { src: "./content/images/tomatoes.jpg", caption: "Vine Tomatoes" },
-  { src: "./content/images/carrots.jpg", caption: "Rainbow Carrots" },
-  { src: "./content/images/kale.jpg", caption: "Tuscan Kale & Spinach" },
-  { src: "./content/images/broccoli.jpg", caption: "Broccoli Crowns" },
-  { src: "./content/images/avocado.jpg", caption: "Hass Avocados" },
-  { src: "./content/images/bell-peppers.jpg", caption: "Tri-Color Peppers" },
-  { src: "./content/images/mushrooms.jpg", caption: "Oyster & Cremini" },
-  { src: "./content/images/herbs-garlic.jpg", caption: "Herbs & Garlic" },
-  { src: "./content/images/potatoes-onions.jpg", caption: "Fingerlings & Onions" },
-  { src: "./content/images/cucumbers.jpg", caption: "Cucumbers & Zucchini" }
+  { src: "hero-produce.jpg", caption: "Morning Harvest Bowl" },
+  { src: "sale-crate.jpg", caption: "Cedar Harvest Crate" },
+  { src: "tomatoes.jpg", caption: "Vine Tomatoes" },
+  { src: "carrots.jpg", caption: "Rainbow Carrots" },
+  { src: "kale.jpg", caption: "Tuscan Kale & Spinach" },
+  { src: "broccoli.jpg", caption: "Broccoli Crowns" },
+  { src: "avocado.jpg", caption: "Hass Avocados" },
+  { src: "bell-peppers.jpg", caption: "Tri-Color Peppers" },
+  { src: "mushrooms.jpg", caption: "Oyster & Cremini" },
+  { src: "herbs-garlic.jpg", caption: "Herbs & Garlic" },
+  { src: "potatoes-onions.jpg", caption: "Fingerlings & Onions" },
+  { src: "cucumbers.jpg", caption: "Cucumbers & Zucchini" }
 ];
 
 const CATEGORY_META = [
-  { id: "all", label: "All Produce", photo: "./content/images/hero-produce.jpg", tagline: "Full morning harvest" },
-  { id: "sale", label: "On Sale", photo: "./content/images/sale-crate.jpg", tagline: "Up to 31% off" },
-  { id: "leafy", label: "Leafy Greens", photo: "./content/images/kale.jpg", tagline: "Crisp & hydro-cooled" },
-  { id: "roots", label: "Roots & Tubers", photo: "./content/images/carrots.jpg", tagline: "Soil-grown sweetness" },
-  { id: "nightshades", label: "Vine & Fruit Veg", photo: "./content/images/tomatoes.jpg", tagline: "Sun-ripened daily" },
-  { id: "herbs", label: "Herbs & Aromatics", photo: "./content/images/herbs-garlic.jpg", tagline: "Fresh cut bundles" },
-  { id: "mushrooms", label: "Mushrooms", photo: "./content/images/mushrooms.jpg", tagline: "Small-batch fungi" },
-  { id: "crates", label: "Harvest Crates", photo: "./content/images/sale-crate.jpg", tagline: "Family value boxes" }
+  { id: "all", label: "All Produce", photo: "hero-produce.jpg", tagline: "Full morning harvest" },
+  { id: "sale", label: "On Sale", photo: "sale-crate.jpg", tagline: "Up to 31% off" },
+  { id: "leafy", label: "Leafy Greens", photo: "kale.jpg", tagline: "Crisp & hydro-cooled" },
+  { id: "roots", label: "Roots & Tubers", photo: "carrots.jpg", tagline: "Soil-grown sweetness" },
+  { id: "nightshades", label: "Vine & Fruit Veg", photo: "tomatoes.jpg", tagline: "Sun-ripened daily" },
+  { id: "herbs", label: "Herbs & Aromatics", photo: "herbs-garlic.jpg", tagline: "Fresh cut bundles" },
+  { id: "mushrooms", label: "Mushrooms", photo: "mushrooms.jpg", tagline: "Small-batch fungi" },
+  { id: "crates", label: "Harvest Crates", photo: "sale-crate.jpg", tagline: "Family value boxes" }
 ];
 
 const DEFAULT_PRODUCTS = [
@@ -52,9 +52,9 @@ const DEFAULT_PRODUCTS = [
     description:
       "Sun-ripened red, amber, and burgundy heirloom tomatoes still attached to aromatic vines. Balanced sweetness with low acidity—ideal for salads, sabzi, or rustic sauces.",
     photos: [
-      { src: "./content/images/tomatoes.jpg", caption: "Vine-ripened cluster" },
-      { src: "./content/images/sale-crate.jpg", caption: "Packed in harvest crate" },
-      { src: "./content/images/hero-produce.jpg", caption: "Morning kitchen table" }
+      { src: "tomatoes.jpg", caption: "Vine-ripened cluster" },
+      { src: "sale-crate.jpg", caption: "Packed in harvest crate" },
+      { src: "hero-produce.jpg", caption: "Morning kitchen table" }
     ]
   },
   {
@@ -82,9 +82,9 @@ const DEFAULT_PRODUCTS = [
     description:
       "Crisp orange, purple, and golden heirloom carrots tied with their feathery greens. Soil-grown for earthy sweetness and a clean snap.",
     photos: [
-      { src: "./content/images/carrots.jpg", caption: "Bunched with twine" },
-      { src: "./content/images/hero-produce.jpg", caption: "Paired with greens" },
-      { src: "./content/images/potatoes-onions.jpg", caption: "Root cellar pairing" }
+      { src: "carrots.jpg", caption: "Bunched with twine" },
+      { src: "hero-produce.jpg", caption: "Paired with greens" },
+      { src: "potatoes-onions.jpg", caption: "Root cellar pairing" }
     ]
   },
   {
@@ -112,9 +112,9 @@ const DEFAULT_PRODUCTS = [
     description:
       "Dark lacinato kale leaves paired with tender baby spinach, triple-rinsed in cold spring water and packed breathable for crisp longevity.",
     photos: [
-      { src: "./content/images/kale.jpg", caption: "Crisp morning leaves" },
-      { src: "./content/images/hero-produce.jpg", caption: "Market bowl styling" },
-      { src: "./content/images/broccoli.jpg", caption: "Green harvest duo" }
+      { src: "kale.jpg", caption: "Crisp morning leaves" },
+      { src: "hero-produce.jpg", caption: "Market bowl styling" },
+      { src: "broccoli.jpg", caption: "Green harvest duo" }
     ]
   },
   {
@@ -142,10 +142,10 @@ const DEFAULT_PRODUCTS = [
     description:
       "Our signature zero-plastic cedar crate filled with 10+ seasonal vegetables picked at peak ripeness: vine tomatoes, rainbow carrots, radishes, cucumbers, greens, and herbs.",
     photos: [
-      { src: "./content/images/sale-crate.jpg", caption: "Full cedar harvest box" },
-      { src: "./content/images/hero-produce.jpg", caption: "Unboxed assortment" },
-      { src: "./content/images/tomatoes.jpg", caption: "Inside: vine tomatoes" },
-      { src: "./content/images/carrots.jpg", caption: "Inside: rainbow carrots" }
+      { src: "sale-crate.jpg", caption: "Full cedar harvest box" },
+      { src: "hero-produce.jpg", caption: "Unboxed assortment" },
+      { src: "tomatoes.jpg", caption: "Inside: vine tomatoes" },
+      { src: "carrots.jpg", caption: "Inside: rainbow carrots" }
     ]
   },
   {
@@ -173,9 +173,9 @@ const DEFAULT_PRODUCTS = [
     description:
       "Tightly beaded jade-green florets with sweet, tender stems. Grown in high-altitude mist for extra crunch and rich phytonutrients.",
     photos: [
-      { src: "./content/images/broccoli.jpg", caption: "Whole trimmed crowns" },
-      { src: "./content/images/kale.jpg", caption: "Paired leafy greens" },
-      { src: "./content/images/sale-crate.jpg", caption: "Packed in harvest crate" }
+      { src: "broccoli.jpg", caption: "Whole trimmed crowns" },
+      { src: "kale.jpg", caption: "Paired leafy greens" },
+      { src: "sale-crate.jpg", caption: "Packed in harvest crate" }
     ]
   },
   {
@@ -203,9 +203,9 @@ const DEFAULT_PRODUCTS = [
     description:
       "Rich, buttery Hass avocados with velvety pale-green flesh and nutty undertones. Checked individually for ideal ripeness.",
     photos: [
-      { src: "./content/images/avocado.jpg", caption: "Whole & halved view" },
-      { src: "./content/images/hero-produce.jpg", caption: "Morning bowl pairing" },
-      { src: "./content/images/cucumbers.jpg", caption: "Salad pairing" }
+      { src: "avocado.jpg", caption: "Whole & halved view" },
+      { src: "hero-produce.jpg", caption: "Morning bowl pairing" },
+      { src: "cucumbers.jpg", caption: "Salad pairing" }
     ]
   },
   {
@@ -233,9 +233,9 @@ const DEFAULT_PRODUCTS = [
     description:
       "Glossy thick-walled crimson, golden yellow, and emerald capsicum peppers. Naturally sweet when raw and deeply caramelized when charred.",
     photos: [
-      { src: "./content/images/bell-peppers.jpg", caption: "Three-color trio" },
-      { src: "./content/images/tomatoes.jpg", caption: "Nightshade pairing" },
-      { src: "./content/images/sale-crate.jpg", caption: "Market box assortment" }
+      { src: "bell-peppers.jpg", caption: "Three-color trio" },
+      { src: "tomatoes.jpg", caption: "Nightshade pairing" },
+      { src: "sale-crate.jpg", caption: "Market box assortment" }
     ]
   },
   {
@@ -263,9 +263,9 @@ const DEFAULT_PRODUCTS = [
     description:
       "Indoor-foraged oyster petals and earthy baby cremini mushrooms grown on oak sawdust. Clean, velvety texture with deep umami flavor.",
     photos: [
-      { src: "./content/images/mushrooms.jpg", caption: "Ceramic bowl harvest" },
-      { src: "./content/images/herbs-garlic.jpg", caption: "Cooking aromatics" },
-      { src: "./content/images/potatoes-onions.jpg", caption: "Skillet pairing" }
+      { src: "mushrooms.jpg", caption: "Ceramic bowl harvest" },
+      { src: "herbs-garlic.jpg", caption: "Cooking aromatics" },
+      { src: "potatoes-onions.jpg", caption: "Skillet pairing" }
     ]
   },
   {
@@ -293,9 +293,9 @@ const DEFAULT_PRODUCTS = [
     description:
       "A fragrant starter kit of papery organic garlic bulbs, rosemary sprigs, sweet Genovese basil, and crisp garden scallions.",
     photos: [
-      { src: "./content/images/herbs-garlic.jpg", caption: "Flat-lay bundle" },
-      { src: "./content/images/mushrooms.jpg", caption: "Pairs with fungi" },
-      { src: "./content/images/tomatoes.jpg", caption: "Sauce essentials" }
+      { src: "herbs-garlic.jpg", caption: "Flat-lay bundle" },
+      { src: "mushrooms.jpg", caption: "Pairs with fungi" },
+      { src: "tomatoes.jpg", caption: "Sauce essentials" }
     ]
   },
   {
@@ -323,9 +323,9 @@ const DEFAULT_PRODUCTS = [
     description:
       "Waxy thin-skinned golden fingerling potatoes matched with sharp-sweet heirloom red onions—Indian kitchen staples with elevated flavor.",
     photos: [
-      { src: "./content/images/potatoes-onions.jpg", caption: "Washed & cured" },
-      { src: "./content/images/carrots.jpg", caption: "Root collection" },
-      { src: "./content/images/herbs-garlic.jpg", caption: "Roasting companions" }
+      { src: "potatoes-onions.jpg", caption: "Washed & cured" },
+      { src: "carrots.jpg", caption: "Root collection" },
+      { src: "herbs-garlic.jpg", caption: "Roasting companions" }
     ]
   },
   {
@@ -353,9 +353,9 @@ const DEFAULT_PRODUCTS = [
     description:
       "Seedless, snap-crisp Persian cucumbers alongside glossy young courgettes. Zero waxing, refreshing bite straight from the farm.",
     photos: [
-      { src: "./content/images/cucumbers.jpg", caption: "Diagonal studio cut" },
-      { src: "./content/images/sale-crate.jpg", caption: "Inside harvest box" },
-      { src: "./content/images/avocado.jpg", caption: "Green salad pairing" }
+      { src: "cucumbers.jpg", caption: "Diagonal studio cut" },
+      { src: "sale-crate.jpg", caption: "Inside harvest box" },
+      { src: "avocado.jpg", caption: "Green salad pairing" }
     ]
   },
   {
@@ -382,10 +382,10 @@ const DEFAULT_PRODUCTS = [
     description:
       "A minimalist mid-week refill box packed with Tuscan kale, broccoli crowns, avocados, Persian cucumbers, and fresh aromatic herbs.",
     photos: [
-      { src: "./content/images/hero-produce.jpg", caption: "Styled box contents" },
-      { src: "./content/images/kale.jpg", caption: "Kale & spinach" },
-      { src: "./content/images/avocado.jpg", caption: "Hass avocados" },
-      { src: "./content/images/cucumbers.jpg", caption: "Crisp cucumbers" }
+      { src: "hero-produce.jpg", caption: "Styled box contents" },
+      { src: "kale.jpg", caption: "Kale & spinach" },
+      { src: "avocado.jpg", caption: "Hass avocados" },
+      { src: "cucumbers.jpg", caption: "Crisp cucumbers" }
     ]
   }
 ];
